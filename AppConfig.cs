@@ -35,6 +35,7 @@ public sealed class AppConfig
     {
         ["QA"] = "Data Issue QA",
         ["DEV"] = "Data Issue Dev",
+        ["PROD"] = "Data Issue Prod",
     };
     /// <summary>Used when the agent can't tell which environment the data issue is in.</summary>
     public string DefaultDataIssueEnvironment { get; set; } = "QA";

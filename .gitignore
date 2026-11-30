@@ -5,5 +5,6 @@ mcp-config.json
 *.user
 .vs/
 bugfixer.local.json
-bugfixer.local.*
-*.local.json*
+*.bak*
+mcp-config.json*
+!mcp-config.sample.json
