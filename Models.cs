@@ -8,6 +8,7 @@ public sealed class BugDetails
     public string? AssignedTo { get; set; }
     public string? WorkItemType { get; set; }
     public DateTimeOffset? CreatedDate { get; set; }
+    public string? Error { get; set; }
 }
 
 public sealed class FixResult

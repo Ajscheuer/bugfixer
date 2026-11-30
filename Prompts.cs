@@ -36,6 +36,8 @@ public static class Prompts
            ```
 
         2. If it returns no work items, write exactly `{"id": null}` to `{{bugJson}}` and finish.
+           If the query FAILS (tool error, server unavailable), write `{"error": "<what failed>"}` instead —
+           never `{"id": null}` — and finish.
 
         3. Otherwise take ONLY THE FIRST result. Fetch its full details with all fields, including
            System.Title, System.State, System.AssignedTo, System.WorkItemType, System.Description,

@@ -116,7 +116,15 @@ async Task<bool> ProcessNextBug()
     var bug = Json.ReadAgentFile<BugDetails>(selectBugJson);
     if (bug is null)
         throw new InfraException($"Intake step produced no bug.json (exit {sel.ExitCode}{(sel.TimedOut ? ", timed out" : "")}). See {selectDir}/copilot.log");
-    if (bug.Id is null) return false;
+    if (!string.IsNullOrWhiteSpace(bug.Error))
+        throw new InfraException($"Intake couldn't query ADO: {bug.Error}. See {selectDir}/copilot.log");
+    if (bug.Id is null)
+    {
+        // Only an explicit {"id": null} means "no bugs"; anything else is a failed intake.
+        if (!System.Text.RegularExpressions.Regex.IsMatch(File.ReadAllText(selectBugJson), "\"id\"\\s*:\\s*null"))
+            throw new InfraException($"Intake produced no bug id. See {selectDir}/copilot.log");
+        return false;
+    }
 
     int id = bug.Id.Value;
     var title = bug.Title ?? "(no title)";
